@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thư Gửi Mẹ – 20/10</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #fff0f5, #ffe4e1);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .envelope {
+      width: 300px;
+      height: 200px;
+      background-color: #f48fb1;
+      position: relative;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: opacity 0.5s;
+      z-index: 2;
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 150px solid transparent;
+      border-right: 150px solid transparent;
+      border-bottom: 100px solid #f06292;
+      border-radius: 10px 10px 0 0;
+      transition: transform 0.5s;
+      z-index: 2;
+    }
+
+    .open-text {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.3em;
+      font-weight: bold;
+      color: white;
+      z-index: 3;
+      pointer-events: none;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.1); }
+    }
+
+    .letter {
+      width: 350px;
+      height: 400px;
+      background-color: white;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      padding: 20px;
+      box-sizing: border-box;
+      border-radius: 8px;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 1s ease, transform 1s ease;
+      overflow-y: auto;
+      display: none;
+    }
+
+    .letter.show {
+      display: block;
+      opacity: 1;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+    }
+
+    .letter p {
+      color: #6a1b9a;
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+
+    .signature {
+      margin-top: 20px;
+      font-weight: bold;
+      text-align: right;
+      color: #ad1457;
+    }
+
+    .flower, .heart {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background-size: contain;
+      opacity: 0.8;
+      animation: fall linear infinite;
+    }
+
+    .flower1 {
+      background: url('https://img.icons8.com/color/48/000000/flower.png') no-repeat center;
+    }
+
+    .flower2 {
+      background: url('https://img.icons8.com/color/48/000000/rose.png') no-repeat center;
+    }
+
+    .heart1 {
+      background: url('https://img.icons8.com/color/48/000000/heart.png') no-repeat center;
+    }
+
+    .heart2 {
+      background: url('https://img.icons8.com/color/48/000000/heart-balloon.png') no-repeat center;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    .left-side, .right-side {
+      position: fixed;
+      top: 0;
+      width: 30%;
+      height: 100vh;
+      z-index: 0;
+    }
+
+    .left-side {
+      left: 0;
+    }
+
+    .right-side {
+      right: 0;
+    }
+
+    audio {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 5;
+      opacity: 0.7;
+    }
+
+    .btn {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 15px 30px;
+      font-size: 1.5em;
+      background: #ff4d4d;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+      z-index: 5;
+      display: none;
+    }
+
+    .btn.show {
+      display: block;
+    }
+
+    .hide-envelope {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="envelope" id="envelope" onclick="openLetter()">
+    <div class="open-text">Mẹ Mở Ra Đi 💌</div>
+  </div>
+  <div class="left-side"></div>
+  <div class="right-side"></div>
+  <div class="letter" id="letter">
+    <p>Mẹ yêu quý,</p>
+    <p>Hôm nay là 20/10 – một ngày đặc biệt dành cho người mẹ tuyệt vời nhất trong lòng con. Con muốn gửi đến mẹ những lời chúc chân thành nhất.</p>
+    <p>Chúc mẹ luôn rạng rỡ như những bông hoa 🌸, luôn khỏe mạnh, hạnh phúc và được yêu thương mỗi ngày.</p>
+    <p>Cảm ơn mẹ vì đã luôn ở bên con, mang theo tình yêu và sự hy sinh làm trái tim con ấm áp hơn từng ngày.</p>
+    <p class="signature">Con của mẹ ❤️</p>
+  </div>
+  <button class="btn" id="btn" onclick="showMessage()">Gửi Lời Yêu Thương</button>
+
+  <audio controls autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3" type="audio/mpeg">
+    Trình duyệt của bạn không hỗ trợ âm thanh.
+  </audio>
+
+  <script>
+    function openLetter() {
+      const envelope = document.getElementById('envelope');
+      const letter = document.getElementById('letter');
+      const btn = document.getElementById('btn');
+      envelope.classList.add('hide-envelope');
+      letter.classList.add('show');
+      btn.classList.add('show');
+    }
+
+    function createParticle(type, side) {
+      const particle = document.createElement('div');
+      particle.className = type;
+      const sideElement = document.querySelector(`.${side}-side`);
+      particle.style.left = Math.random() * sideElement.offsetWidth + 'px';
+      particle.style.animationDuration = Math.random() * 5 + 3 + 's'; // Tăng tốc độ rơi
+      sideElement.appendChild(particle);
+
+      setTimeout(() => {
+        particle.remove();
+      }, 8000); // Rút ngắn thời gian tồn tại để tăng mật độ
+    }
+
+    // Tăng tần suất và đa dạng hiệu ứng trái tim/hoa
+    setInterval(() => createParticle('heart1', 'left'), 200);
+    setInterval(() => createParticle('heart2', 'right'), 200);
+    setInterval(() => createParticle('flower1', 'left'), 200);
+    setInterval(() => createParticle('flower2', 'right'), 200);
+
+    function showMessage() {
+      alert("Mẹ ơi, con muốn nói rằng mẹ là người tuyệt vời nhất! Con sẽ luôn cố gắng để mẹ tự hào. Yêu mẹ! ❤️");
+    }
+  </script>
+</body>
+</html>
